@@ -2,7 +2,7 @@
 .env
 
 # 정답 문서
-data/answer_key/ANSWER_KEY.md
+data/answer_key/
 
 # OS / 편집기 / 파이썬
 desktop.ini
