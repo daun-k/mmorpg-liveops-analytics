@@ -9,7 +9,7 @@
 두 파일 모두 태블로에서 users.csv 와 user_id 로 연결해서 쓴다.
 
 사용법 (load_to_db.py 로 DB 에 데이터를 넣은 뒤에 실행한다)
-    python export_retention_funnel.py
+    python dashboard_export_retention_funnel.py
 """
 from pathlib import Path
 
@@ -46,7 +46,7 @@ ORDER BY u.user_id
 
 # 퍼널: 위쪽 SELECT 는 0단계(가입). 기간 중 가입한 모든 계정이 한 줄씩 들어간다
 #       아래쪽 SELECT 는 1~4단계. funnel_events 에 그 이벤트가 있는 계정만 들어간다
-#       (guild_join, reach_lv45, reach_lv60 은 4단계 퍼널에 포함하지 않는다. data/README_data.kr.md 참고)
+#       (guild_join, reach_lv45, reach_lv60 은 4단계 퍼널에 포함하지 않는다. data/README_data.md 참고)
 FUNNEL_SQL = """
 SELECT u.user_id,
        0        AS step_order,

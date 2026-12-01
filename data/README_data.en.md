@@ -1,8 +1,8 @@
-# Aurelion Online: Live-Service Simulation Data Specification
-
 🌐 [한국어](README_data.md) | **English**
 
-> Operational logs of a fictional MMORPG, **Aurelion Online**. This is not real service data. It was generated with Claude for practicing live-service analytics (KPI reporting, anomaly and abuse detection, hypothesis testing). The generator is `gen_mmorpg_data.py` (seed 42) and the consistency checker is `validate_data.py`.
+# Astrasia Online: Live-Service Simulation Data Specification
+
+> Operational logs of a fictional MMORPG, **Astrasia Online**. This is not real service data. It was generated with Claude for practicing live-service analytics (KPI reporting, anomaly and abuse detection, hypothesis testing). The generator is `gen_mmorpg_data.py` (seed 42) and the consistency checker is `validate_data.py`.
 
 ## 1. Scenario
 
@@ -125,12 +125,12 @@ A row exists only on days the account logged in (`user_id` + `date` is unique). 
 
 | File | Role | Run (from the repository root) |
 |---|---|---|
-| `gen_mmorpg_data.py` | Simulation data generator. It updates each account's level, XP and funnel progress day by day, produces logins, purchases and events, and writes the four CSV files plus the label file (`_answer_key_labels.csv`). The seed is fixed, so the same command produces the same data. | `python data/generator/gen_mmorpg_data.py --seed 42 --out data --answer-out answer_key` |
+| `gen_mmorpg_data.py` | Simulation data generator. It updates each account's level, XP and funnel progress day by day, produces logins, purchases and events, and writes the four CSV files plus the label file (`_answer_key_labels.csv`). The seed is fixed, so the same command produces the same data. | `python data/generator/gen_mmorpg_data.py --seed 42 --out data --answer-out data/answer_key` |
 | `validate_data.py` | Consistency checker for the generated CSVs. It checks about 50 items, including keys and formats, activity before sign-up, level decreases, funnel prerequisites and order, events and payments on days without a login, and records inside the maintenance window, and prints the number of violations (exit code 1 if any). The current data has 0 violations. | `python data/generator/validate_data.py data` |
 
 - The analysis only needs the CSV files. The two scripts show how the data was created and verified.
 - Required packages: `numpy`, `pandas`.
-- Adding the `--no-update` option when running `gen_mmorpg_data.py` creates a comparison dataset for the case where the 8/30 update, the 9/8 hotfix and the comeback promotion did not happen (the summer festivals are still included). When using this option, specify a different folder with `--out` so the existing data is not overwritten. Example: `--no-update --out data_no_update`
+- Adding the `--no-update` option when running `gen_mmorpg_data.py` creates a comparison dataset for the case where the 8/30 update, the 9/8 hotfix and the comeback support promotion did not happen (the summer festivals are still included). When using this option, specify a different folder with `--out` so the existing data is not overwritten. Example: `--no-update --out data_no_update`
 
 ## License
 

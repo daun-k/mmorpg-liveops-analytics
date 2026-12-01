@@ -1,8 +1,8 @@
-# Aurelion Online 라이브 서비스 시뮬레이션 데이터 명세
-
 🌐 **한국어** | [English](README_data.en.md)
 
-> 가상의 MMORPG **Aurelion Online**의 운영 로그입니다. 실제 서비스 데이터가 아니며, 라이브 서비스 분석(KPI 리포트, 이상·어뷰징 탐지, 가설 검정) 연습용으로 Claude를 사용하여 직접 생성했습니다. 생성 코드는 `gen_mmorpg_data.py`(seed 42), 정합성 검사는 `validate_data.py`입니다.
+# Astrasia Online 라이브 서비스 시뮬레이션 데이터 명세
+
+> 가상의 MMORPG **Astrasia Online**의 운영 로그입니다. 실제 서비스 데이터가 아니며, 라이브 서비스 분석(KPI 리포트, 이상·어뷰징 탐지, 가설 검정) 연습용으로 Claude를 사용하여 직접 생성했습니다. 생성 코드는 `gen_mmorpg_data.py`(seed 42), 정합성 검사는 `validate_data.py`입니다.
 
 ## 1. 시나리오
 
@@ -125,12 +125,12 @@
 
 | 파일 | 역할 | 실행 (레포 루트에서) |
 |---|---|---|
-| `gen_mmorpg_data.py` | 시뮬레이션 데이터 생성기. 계정마다 하루씩 레벨·경험치·퍼널 진행 상태를 갱신하며 접속, 결제, 이벤트를 만들어 CSV 4개와 라벨 파일(`_answer_key_labels.csv`)로 저장합니다. seed가 고정되어 같은 명령이면 같은 데이터가 나옵니다. | `python data/generator/gen_mmorpg_data.py --seed 42 --out data --answer-out answer_key` |
+| `gen_mmorpg_data.py` | 시뮬레이션 데이터 생성기. 계정마다 하루씩 레벨·경험치·퍼널 진행 상태를 갱신하며 접속, 결제, 이벤트를 만들어 CSV 4개와 라벨 파일(`_answer_key_labels.csv`)로 저장합니다. seed가 고정되어 같은 명령이면 같은 데이터가 나옵니다. | `python data/generator/gen_mmorpg_data.py --seed 42 --out data --answer-out data/answer_key` |
 | `validate_data.py` | 생성된 CSV의 정합성 검사기. 키·형식, 가입 전 활동, 레벨 감소, 퍼널 선행 조건과 순서, 접속하지 않은 날의 이벤트·결제, 점검 시간대 기록 등 50여 개 항목을 확인하고 위반 건수를 출력합니다(위반이 있으면 종료 코드 1). 현재 데이터는 위반 0건입니다. | `python data/generator/validate_data.py data` |
 
 - 분석에는 CSV만 있으면 됩니다. 두 스크립트는 데이터가 어떻게 만들어지고 검증되었는지 보여 주는 용도입니다.
 - 필요한 패키지는 `numpy`, `pandas`입니다.
-- `gen_mmorpg_data.py`를 실행할 때 `--no-update` 옵션을 붙이면, 8/30 업데이트, 9/8 핫픽스, 복귀 이벤트가 없었을 경우의 비교용 데이터를 만듭니다(여름 축제는 그대로 포함됩니다). 이 옵션을 사용할 경우 기존 데이터가 덮어써지지 않도록 `--out`으로 다른 폴더를 지정하세요. 예: `--no-update --out data_no_update`
+- `gen_mmorpg_data.py`를 실행할 때 `--no-update` 옵션을 붙이면, 8/30 업데이트, 9/8 핫픽스, 복귀 지원 프로모션이 없었을 경우의 비교용 데이터를 만듭니다(여름 축제는 그대로 포함됩니다). 이 옵션을 사용할 경우 기존 데이터가 덮어써지지 않도록 `--out`으로 다른 폴더를 지정하세요. 예: `--no-update --out data_no_update`
 
 ## 라이선스
 

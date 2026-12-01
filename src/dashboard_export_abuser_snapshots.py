@@ -11,7 +11,7 @@
     - 컬럼: as_of_date, user_id, risk, n_signals, 신호 5개(1/0)
 
 사용법
-    python export_abuser_snapshots.py
+    python dashboard_export_abuser_snapshots.py
 """
 from pathlib import Path
 
