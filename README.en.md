@@ -65,9 +65,9 @@ A project built on live-service operations data (2026-07-01 to 09-28) from a fic
 - **Baseline**: Promotion effects are compared with the same length and same weekdays in the baseline period immediately before each promotion.
   - Summer Festival part 1 → 7/14 to 7/20, part 2 → 8/8 to 8/14, comeback support promotion → 8/22 to 8/28
   - The hotfix analysis uses 8/22 to 8/29 (8 days) as the baseline, because only 8 non-promotion days remain right before the update.
-
+s
 <details>
-<summary><b>A2. How New and Returning Users Were Defined</b></summary>
+<summary><b>How New and Returning Users Were Defined</b></summary>
 
 **New users (sign-up day = D0)**: from the sign-up date through D14
 - D14: the point where the decline in retention levels off
