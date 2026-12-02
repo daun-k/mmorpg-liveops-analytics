@@ -8,29 +8,33 @@ A project built on live-service operations data (2026-07-01 to 09-28) from a fic
 
 🔗 [Tableau Dashboard](https://public.tableau.com/app/profile/daun.k/viz/261117_astrasia/Overview) · [Daily Report](https://docs.google.com/spreadsheets/d/1jMltBFk7S6q8ieBcgkySdXZi5SFWsnwM/edit)
 
-**Environment**: Python 3 · MySQL · Tableau Public
+## Analysis Environment
+- **Languages**: Python 3 · MySQL
+- **Dashboard**: Tableau Public
+- **Libraries**
+  - Data processing and analysis: `pandas`, `numpy`, `scipy.stats`, `statsmodels.stats.proportion`
+  - Visualization: `matplotlib`, `seaborn`
+  - Machine learning: `scikit-learn`, `xgboost`, `lightgbm`, `catboost`
 
----
 
 ## Contents
-
-1. [Data and Analysis Scope](#scope)
-2. [Problem Definition](#problem)
-3. [Analysis and Modeling](#analysis)
-   - [Suspected Abuser Account Detection](#abuser)
-   - [Promotion Impact](#promotion)
-   - [Update and Hotfix Impact](#hotfix)
-   - [Churn Prediction Modeling](#churn)
-4. [Overall Conclusions](#conclusion)
-5. [Dashboard](#dashboard)
-6. [Daily Report Automation](#report)
-7. [Repository Structure](#repo)
-8. [How to Reproduce](#reproduce)
+1. [Data and Analysis Scope](#1-data-and-analysis-scope)
+2. [Problem Definition and Analysis Goals](#2-problem-definition-and-analysis-goals)
+3. [Analysis and Modeling](#3-analysis-and-modeling)
+   - [1. Suspected Abuser Account Detection](#1-suspected-abuser-account-detection)
+   - [2. Promotion Impact](#2-promotion-impact)
+   - [3. Update and Hotfix Impact](#3-update-and-hotfix-impact)
+   - [4. Churn Prediction Modeling](#4-churn-prediction-modeling)
+4. [Overall Conclusions](#4-overall-conclusions)
+5. [Retrospective](#5-retrospective)
+6. [Dashboard](#6-dashboard)
+7. [Daily Report Automation](#7-daily-report-automation)
+8. [Repository Structure](#8-repository-structure)
+9. [How to Reproduce](#9-how-to-reproduce)
 
 ---
 
-<a id="scope"></a>
-## Data and Analysis Scope
+## 1. Data and Analysis Scope
 
 - **Data**: Fictional MMORPG Astrasia Online (generated with Claude)
 - **Period**: 2026-07-01 to 09-28 (90 days)
@@ -103,30 +107,28 @@ s
 
 ---
 
-<a id="problem"></a>
-## Problem Definition
+## 2. Problem Definition and Analysis Goals
+To identify the causes of changes in key service metrics (revenue, DAU, conversion, etc.) and derive operational and product improvement actions, the following three problems were defined.
 
-### 1. Need to Filter Suspected Abuser Accounts
-On a per-user-day basis, the mean is higher than the median by 1.5x for playtime (222 min vs 152 min), 1.4x for gold earned (37,012 vs 26,219), and 2.8x for items acquired (55 vs 20).
-→ Bots and abusers may be pulling the averages up.
+1. **Need to filter suspected abuser accounts**
+   - On a per-user-day basis, the mean is higher than the median by 1.5x for playtime (222 min vs 152 min), 1.4x for gold earned (37,012 vs 26,219), and 2.8x for items acquired (55 vs 20)
+   - **Goal:** Bots and abusers may be pulling the averages up, so filter suspected abuser accounts based on signals
 
-### 2. Changes in Revenue-Related Metrics by Promotion
-Revenue during Summer Festival parts 1 and 2 rose by 121.5% and 75.3% respectively, compared with the same length and weekdays in the preceding baseline.
-→ Identify what drove the change in revenue-related metrics and use it to design the next promotion.
+2. **Analysis of drivers behind revenue changes by promotion**
+   - Revenue during Summer Festival parts 1 and 2 rose by +121.5% and +75.3% respectively, compared with the same length and weekdays in the preceding baseline
+   - **Goal:** Identify what drove the change in revenue-related metrics and use it to design the next promotion
 
-### 3. Validating the Hotfix
-After the 8/30 update, DAU fell before the hotfix (8/30 to 9/7), by -11.9% against the preceding baseline of 8/22 to 8/29.
-→ Isolate the effect of the hotfix from the effect of the comeback support promotion.
+3. **Validating the hotfix**
+   - After the 8/30 update, DAU before the hotfix (8/30 to 9/7) fell by -11.9% against the preceding baseline (8/22 to 8/29)
+   - **Goal:** Check the effect of the hotfix while controlling for the effect of external events such as the comeback support promotion
 
 ---
 
-<a id="analysis"></a>
-## Analysis and Modeling
+## 3. Analysis and Modeling
 
-<a id="abuser"></a>
 ### 1. Suspected Abuser Account Detection
 
-**Question**
+**Objective**
 Select abuser or bot accounts with rules, and check how much the operating metrics change when they are excluded.
 
 **Method**
@@ -173,10 +175,9 @@ Metrics before and after excluding suspected and highly suspected accounts
 
 ---
 
-<a id="promotion"></a>
 ### 2. Promotion Impact
 
-**Question**
+**Objective**
 Check whether revenue-related metrics during promotions differ from the preceding baseline, and through which path (DAU, payment conversion rate, ARPPU) revenue increased.
 
 **Method**
@@ -221,17 +222,18 @@ Payment conversion rate by payment history
 > **Conclusion**: The revenue increase in Summer Festival parts 1 and 2 appears driven more by higher DAU and payment conversion than by ARPPU. It is worth testing whether highlighting low-priced products to users with no payment history induces first-time payments.
 
 <details>
-<summary><b>A3. A/B Test Design</b></summary>
+<summary><b>A/B Test Design</b></summary>
 
 | Item | Details |
 |---|---|
 | Objective | Verify whether highlighting the lowest-priced product to users with no payments in the last 90+ days raises the first-time payment conversion rate |
-| Rationale | - Revenue in Summer Festival parts 1 and 2 rose +121.5% and +75.3% against the same length and weekdays in the preceding baseline<br>- Payment conversion rose +5.9 to 11.6 pp for repeat payers but only +0.7 to 1.0 pp for first-time payers<br>- First-time payers make up 90.6% to 95.5% of active users, so even a small rise in their conversion rate appears likely to have a large effect on revenue<br>- It is also worth checking whether the first payment leads to further payments |
-| Group assignment | Group A: current approach (popular products shown and highlighted first)<br>Group B: lowest-priced product shown and highlighted first |
-| Target | Active users in the next promotion period who have not paid in the last 90+ days<br>Random 50:50 split by user_id (the 90-day window matches the spending-tier definition in the [dashboard](#dashboard)) |
 | Hypothesis | Users shown option B will have a higher first-time payment conversion rate than users shown option A |
-| Metrics | Success metric: first-time payment conversion rate<br>Secondary metrics: repeat payment rate of first-time payers, ARPPU<br>Guardrail metrics: ARPU, refund inquiry rate |
+| Rationale | - Revenue in Summer Festival parts 1 and 2 rose +121.5% and +75.3% against the same length and weekdays in the preceding baseline<br>- Payment conversion rose +5.9 to 11.6 pp for repeat payers but only +0.7 to 1.0 pp for first-time payers<br>- First-time payers make up 90.6% to 95.5% of active users, so even a small rise in their conversion rate appears likely to have a large effect on revenue<br>- It is also worth checking whether the first payment leads to further payments |
+| Target | Active users in the next promotion period who have not paid in the last 90+ days<br> |
+| Group assignment | Group A: current approach (popular products shown and highlighted first)<br>Group B: lowest-priced product shown and highlighted first |
+| Traffic Allocation | Random 50:50 split by user_id (the 90-day window matches the spending-tier definition in the [dashboard](#6-dashboard))  |
 | Duration | Next promotion period (dates not yet set) |
+| Metrics | Success metric: first-time payment conversion rate<br>Secondary metrics: repeat payment rate of first-time payers, ARPPU<br>Guardrail metrics: ARPU, refund inquiry rate |
 | Analysis method | [Success metric] First-time payment conversion rate: two-proportion z-test (two-sided)<br>[Secondary metrics] Repeat payment rate of first-time payers: two-proportion z-test (two-sided) / ARPPU: independent-samples t-test<br>[Guardrail metrics] ARPU: independent-samples t-test / refund inquiry rate: two-proportion z-test (two-sided)<br>Significance level α = 0.05 |
 | Final decision criteria | B's first-time payment conversion rate is significantly higher → highlight the lowest-priced product to users with no payments in the last 90+ days in future promotions<br>No statistically significant difference between groups, or B is significantly lower → hold off on rollout<br>If ARPU worsens significantly, hold off on rollout even if the success metric improves<br>The final rollout decision is made by reviewing the success and guardrail metrics together |
 
@@ -239,10 +241,9 @@ Payment conversion rate by payment history
 
 ---
 
-<a id="hotfix"></a>
 ### 3. Update and Hotfix Impact
 
-**Question**
+**Objective**
 Check whether existing users, whose numbers dropped after the update, recovered because of the hotfix (easing the XP reduction). The comeback support promotion started the day after the hotfix, so the effects of the two factors are separated.
 
 **Method**
@@ -279,10 +280,9 @@ Average daily DAU of existing users
 
 ---
 
-<a id="churn"></a>
 ### 4. Churn Prediction Modeling
 
-**Question**
+**Objective**
 Examine whether users at risk of churn after an update can be predicted and checked on a regular basis.
 
 **Method**
@@ -319,8 +319,7 @@ Examine whether users at risk of churn after an update can be predicted and chec
 
 ---
 
-<a id="conclusion"></a>
-## Overall Conclusions
+## 4. Overall Conclusions
 
 ### Key Insights
 1. Suspected abusers inflate activity metrics: average playtime -30.9%, average gold earned -16.4%, average items acquired -57.3% (after excluding suspected and highly suspected accounts, versus before exclusion). Suspected and highly suspected accounts should be classified as priority targets for investigation, and whether to sanction them should be decided through log and operational review
@@ -332,8 +331,9 @@ Examine whether users at risk of churn after an update can be predicted and chec
 2. **A/B test to encourage first-time payments**: in the next promotion, compare popular products shown first (A) with the lowest-priced product shown first (B) for users with no payments in the last 90+ days
 3. **Monitor churn risk after updates and hotfixes**: use the churn prediction model to check the share of at-risk users on a regular basis
 
-<details>
-<summary><b>Retrospective: What Fell Short and What I Learned</b></summary>
+---
+
+## 5. Retrospective
 
 **1. Limits of the promotion revenue analysis**
 
@@ -371,12 +371,9 @@ What I learned
 
 I eased the overfitting by reducing tree depth with grid search (train PR-AUC 0.653, a gap of 0.039 with test). I learned that **tree depth and the number of trees must always be checked,** and that **keeping an appropriate number of features through feature engineering that picks features fitting the goal is also important**.
 
-</details>
-
 ---
 
-<a id="dashboard"></a>
-## Dashboard
+## 6. Dashboard
 
 A dashboard built on data from the fictional MMORPG **Astrasia Online**, so that daily-updated KPIs and suspected abusers can be checked on a single screen every morning.
 
@@ -489,8 +486,7 @@ output/
 
 ---
 
-<a id="report"></a>
-## Daily Report Automation
+## 7. Daily Report Automation
 
 ### Daily Report Workflow
 
@@ -513,8 +509,7 @@ flowchart LR
 
 ---
 
-<a id="repo"></a>
-## Repository Structure
+## 8. Repository Structure
 
 ```
 mmorpg-liveops-analytics/
@@ -548,8 +543,7 @@ mmorpg-liveops-analytics/
 
 ---
 
-<a id="reproduce"></a>
-## How to Reproduce
+## 9. How to Reproduce
 
 1. **Set up the environment**
    ```bash
