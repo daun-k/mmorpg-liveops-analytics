@@ -54,6 +54,36 @@ A project built on live-service operations data (2026-07-01 to 09-28) from a fic
 | After promotions | 9/16 to 9/28 |
 | Baseline | The other 46 days (for performance comparisons, a matched baseline with the same length and weekdays is used) |
 
+### Promotion and Update Timeline
+
+| Date | Type | Details |
+|---|---|---|
+| Every Wed, 5:00 to 9:00 | Regular maintenance | No login, payment or event records |
+| Every Thu | Weekly content | Weekly dungeons and quests reset |
+| 7/21 to 7/27 | Summer Festival, part 1 | Marketing ads, promotion coin and limited-edition costume sales, payment bonus on products |
+| 8/15 to 8/21 | Summer Festival, part 2 | Same setup as part 1 (ads run again) |
+| 8/30 | Progression overhaul update | Field XP cut by 20%, new Lv45+ zone, equipment enhancement package on sale, large patch (mobile update delayed) |
+| 9/8 | Hotfix | XP reduction eased from 20% to 10% |
+| 9/9 to 9/15 | Comeback support promotion | Return rewards for inactive users, attendance rewards for regular users |
+
+\* Promotion coin: a currency available only during the festival, exchanged for limited-edition costumes and other items in the festival shop.
+
+\* Payment bonus: extra promotion coins granted with a purchase (product prices stay the same).
+
+### Leveling Speed (Design Targets)
+
+| Target | Cumulative playtime | Note |
+|---|---|---|
+| Lv5 | About 0.5 hours | Cap if the tutorial is not completed |
+| Lv10 | About 2.2 hours | |
+| Lv30 | About 11.9 hours | About 9.7 hours from Lv10 to Lv30 |
+| Lv45 | About 38.5 hours | Entry to the new zone |
+| Lv60 | About 126.7 hours | Current level cap |
+
+\* Based on the state before the update (field XP at 100%), counting XP gains only.
+
+\* After the update, the time to reach the same level is about 25% longer; after the hotfix, about 11% longer.
+
 ### User Types
 
 | Type | Definition |
@@ -69,7 +99,7 @@ A project built on live-service operations data (2026-07-01 to 09-28) from a fic
 - **Baseline**: Promotion effects are compared with the same length and same weekdays in the baseline period immediately before each promotion.
   - Summer Festival part 1 → 7/14 to 7/20, part 2 → 8/8 to 8/14, comeback support promotion → 8/22 to 8/28
   - The hotfix analysis uses 8/22 to 8/29 (8 days) as the baseline, because only 8 non-promotion days remain right before the update.
-s
+
 <details>
 <summary><b>How New and Returning Users Were Defined</b></summary>
 
