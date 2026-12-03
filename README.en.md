@@ -112,6 +112,9 @@ To identify the causes of changes in key service metrics (revenue, DAU, conversi
 
 1. **Need to filter suspected abuser accounts**
    - On a per-user-day basis, the mean is higher than the median by 1.5x for playtime (222 min vs 152 min), 1.4x for gold earned (37,012 vs 26,219), and 2.8x for items acquired (55 vs 20)
+
+   <img src="images/05_mean_vs_median.en.png" width="480" alt="Mean vs median of playtime, gold and items acquired">
+
    - **Goal:** Bots and abusers may be pulling the averages up, so filter suspected abuser accounts based on signals
 
 2. **Analysis of drivers behind revenue changes by promotion**
