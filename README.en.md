@@ -368,7 +368,7 @@ Examine whether users at risk of churn after an update can be predicted and chec
 
 ## 5. Retrospective
 
-**1. Limits of the promotion revenue analysis**
+### 1. Limits of the promotion revenue analysis
 
 What fell short
 
@@ -380,7 +380,7 @@ What I learned
 
 To analyze causes, I learned that **the data should be designed from the start with the items the analysis needs (such as product type)**.
 
-**2. Measuring effects that overlap with other factors**
+### 2. Measuring effects that overlap with other factors
 
 What fell short
 
@@ -394,7 +394,7 @@ I expect that real-world data involves even more interacting factors.<br>
 I learned that, when evaluating events such as updates, hotfixes and promotions, **it is important to set a comparison reference that mixes in as few external factors as possible**.<br>
 I also came to feel that **time-series variables such as weekdays, and the length of the comparison period, must be considered as well**.
 
-**3. Overfitting in tree models**
+### 3. Overfitting in tree models
 
 What fell short
 
