@@ -8,6 +8,8 @@
 
 🔗 [Tableau 대시보드](https://public.tableau.com/app/profile/daun.k/viz/261117_astrasia/Overview) · [데일리 리포트](https://docs.google.com/spreadsheets/d/1jMltBFk7S6q8ieBcgkySdXZi5SFWsnwM/edit)
 
+- 진행 기간: 2026.10.23 ~ 2024.12.01
+
 ## 분석 환경
 - **언어**: Python 3 · MySQL
 - **대시보드**: Tableau Public
