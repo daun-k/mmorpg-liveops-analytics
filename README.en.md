@@ -1,6 +1,6 @@
 🌐 [한국어](README.md) | **English**
 
-# Astrasia Online Live-Service Data Analysis
+# Astrasia Online Live-Service Data Analysis<br>- Abuser Detection, Promotion & Update Impact, and Churn Prediction
 
 A project built on live-service operations data (2026-07-01 to 09-28) from a fictional MMORPG, **Astrasia Online**. It covers suspected-abuser account detection, promotion and hotfix impact analysis, and churn prediction modeling, and extends to a dashboard and an automated daily report.
 
